@@ -58,6 +58,7 @@
               {{ netbox_container_network }}
           register: netbox_network_deletion_result
           changed_when: netbox_container_network in netbox_network_deletion_result.stdout
+          failed_when: netbox_network_deletion_result.rc != 0 and 'not found' not in netbox_network_deletion_result.stderr
 
     - name: Ensure NetBox path does not exist
       ansible.builtin.file:
